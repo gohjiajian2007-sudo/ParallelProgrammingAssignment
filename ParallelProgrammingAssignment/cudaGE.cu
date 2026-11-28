@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include <vector>
 using namespace std;
-#define BLOCK_SIZE 256
+#define BLOCK_SIZE 512
 
 #define CUDA_CHECK(call)                                                     \
     do {                                                                     \
@@ -76,10 +76,6 @@ void ge_cuda_device(double* d_A, size_t N) {
 
 // Convenience host wrapper: allocates, copies, runs, copies back, frees.
 void ge_cuda(vector<double>& A, int N) {
-
-    if (N <= 0) {
-        return;
-    }
 
     const size_t n = static_cast<size_t>(N);
 

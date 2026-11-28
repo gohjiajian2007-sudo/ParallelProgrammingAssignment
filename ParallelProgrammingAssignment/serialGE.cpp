@@ -18,7 +18,7 @@ static void serial_ge(vector<double>& A, size_t N) {
         // Eliminate this column from the rest of the matrix
         // For each remaining row in the matrix
         for (size_t sub_row = pivot_row + 1; sub_row < N; sub_row++) {
-            // Scale factor for eliminating for elemenating this column
+            // Scale factor for eliminating this column
             double elim_scale = A[sub_row * N + pivot_row];
 
             // Finish the remainder of the row

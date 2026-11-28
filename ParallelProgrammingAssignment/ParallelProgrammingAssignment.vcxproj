@@ -143,7 +143,9 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="MPIGE.cpp" />
+    <ClCompile Include="MPIGE.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="OpenMP_GE.cpp" />
     <ClCompile Include="ParallelProgrammingAssignment.cpp" />
     <ClCompile Include="serialGE.cpp" />

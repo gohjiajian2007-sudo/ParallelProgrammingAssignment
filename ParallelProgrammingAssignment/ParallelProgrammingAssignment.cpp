@@ -29,8 +29,9 @@ int main()
     auto start = high_resolution_clock::now();
 
     // Perform Gaussian Elimination
-    //ge_cuda(A, N);
-    openMP_ge(A, N);
+    //serial_ge(A, N);
+    ge_cuda(A, N);
+    //openMP_ge(A, N);
     
     // Stop measuring computational time
     auto stop = high_resolution_clock::now();
