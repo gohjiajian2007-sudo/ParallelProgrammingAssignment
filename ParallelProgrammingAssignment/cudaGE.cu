@@ -8,6 +8,8 @@
 using namespace std;
 #define BLOCK_SIZE 512
 
+
+
 #define CUDA_CHECK(call)                                                     \
     do {                                                                     \
         cudaError_t err__ = (call);                                          \

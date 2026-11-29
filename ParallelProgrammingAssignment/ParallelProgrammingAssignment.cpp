@@ -7,6 +7,26 @@
 using namespace std;
 using namespace chrono;
 
+static bool is_unit_upper(const vector<double>& U, int N, double tol = 1e-9) {
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < N; ++j) {
+            if (!isfinite(U[i * N + j])) {
+                return false;
+            }
+        }
+
+        if (abs(U[i * N + i] - 1.0) > tol) {
+            return false;
+        }
+
+        for (int j = 0; j < i; ++j) {
+            if (abs(U[i * N + j]) > tol) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
 
 int main()
 {
@@ -42,6 +62,8 @@ int main()
     cout << "\nMatrix Size: " << N << " x " << N << endl;
     cout << "Computational Time: "
         << duration.count() << " ms" << endl;
+	cout << "Upper triangular matrix:  "
+		<< (is_unit_upper(A, N) ? "Yes" : "No") << endl;
 }
     return 0;
 }
